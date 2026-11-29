@@ -1,5 +1,5 @@
 /* Shared project-file stationery for the public portfolio, never the private editor.
- * Uses GPU-lightweight surfaces and borders without expensive SVG turbulence filters or drop-shadow masks. */
+ * Only the decorative backing is clipped, so content, focus rings and motion stay intact. */
 .site-shell :is(.paper-card, .paper-colors) {
   --bg: var(--paper);
   --text: var(--paper-ink);
@@ -18,23 +18,76 @@
 }
 .site-shell .paper-card {
   position: relative;
+  isolation: isolate;
   min-width: 0;
   padding: 28px;
-  border: 1px solid var(--paper-line);
-  border-radius: 2px;
-  background: linear-gradient(110deg, var(--paper), var(--paper-light) 68%, #e4cdab);
-  box-shadow: 0 3px 10px #100d0928;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: var(--paper-shadow, drop-shadow(3px 6px 4px #100d0945));
   overflow-wrap: anywhere;
 }
+.site-shell .paper-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    url('/paper-grain.svg'), radial-gradient(ellipse at 2% 8%, #b68d5633, transparent 55%),
+    linear-gradient(110deg, var(--paper), var(--paper-light) 68%, #e4cdab);
+  clip-path: polygon(
+    0 2%,
+    6% 1%,
+    12% 2%,
+    19% 0,
+    27% 1.5%,
+    36% 0.5%,
+    44% 2%,
+    54% 0,
+    63% 1.5%,
+    72% 0.5%,
+    82% 2%,
+    91% 0.5%,
+    98% 2%,
+    99% 8%,
+    98.7% 20%,
+    100% 33%,
+    99% 47%,
+    100% 61%,
+    98.8% 76%,
+    100% 90%,
+    98% 98%,
+    91% 99%,
+    83% 98%,
+    75% 100%,
+    67% 98.5%,
+    58% 100%,
+    48% 98%,
+    39% 99.5%,
+    30% 98%,
+    20% 100%,
+    12% 98.5%,
+    4% 100%,
+    1% 97%,
+    0 87%,
+    1% 72%,
+    0 59%,
+    1% 45%,
+    0 30%,
+    1% 16%
+  );
+  pointer-events: none;
+}
 .site-shell .paper-card-note {
-  box-shadow: 0 2px 6px #100d0920;
+  --paper-shadow: drop-shadow(2px 3px 2px #100d0930);
 }
 .site-shell .paper-label {
   display: inline-block;
   width: fit-content;
   max-width: 100%;
   padding: 3px 6px;
-  background: #e5b64f;
+  background: #e5b64f url('/paper-grain.svg');
   color: #352313;
   font-size: 10px;
   font-weight: 650;
@@ -103,16 +156,19 @@
   background:
     repeating-linear-gradient(0deg, transparent 0 13px, #68573c30 13px 14px),
     repeating-linear-gradient(90deg, transparent 0 13px, #68573c30 13px 14px),
-    #dcc6a2;
+    #dcc6a2 url('/paper-grain.svg');
   transform: rotate(7deg);
   box-shadow: 1px 2px 3px #73583040;
 }
 .paper-print {
   position: relative;
   padding: 7px 7px 16px;
-  background: var(--paper-light);
-  box-shadow: 2px 4px 8px #34220d38;
+  background: var(--paper-light) url('/paper-grain.svg');
+  box-shadow: 3px 5px 8px #34220d55;
   transform: rotate(-5deg);
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
 }
 .paper-illustration[data-tone='lavender'] .paper-print,
 .paper-illustration[data-tone='rose'] .paper-print {
@@ -126,7 +182,7 @@
   height: 17px;
   top: -8px;
   left: 30%;
-  background: #c991388f;
+  background: #c991388f url('/paper-grain.svg');
   transform: rotate(-8deg);
   pointer-events: none;
 }
@@ -144,7 +200,9 @@
   place-items: center;
   aspect-ratio: 1;
   color: var(--art-ink);
-  background: var(--art-paper);
+  background:
+    radial-gradient(ellipse at 30% 15%, #fff6dc45, transparent 65%),
+    var(--art-paper) url('/paper-grain.svg');
   border: 1px solid #38281b18;
 }
 .paper-icon-art > svg {
@@ -157,10 +215,21 @@
   left: -8px;
   top: -10px;
   padding: 3px 6px;
-  background: var(--gold);
+  background: var(--gold) url('/paper-grain.svg');
   color: var(--paper-ink);
   font-family: var(--editorial);
   font-size: 18px;
   font-weight: 650;
   transform: rotate(-6deg);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .paper-card:is(:hover, :focus-within) .paper-print {
+    transform: translateY(-3px) rotate(0);
+    box-shadow: 3px 8px 12px #34220d55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-print {
+    transition: none;
+  }
 }

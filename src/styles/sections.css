@@ -115,10 +115,13 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--surface);
-  transition: border-color 160ms;
+  transition:
+    border-color 200ms,
+    transform 200ms;
 }
 .skill-card:hover {
   border-color: var(--line-strong);
+  transform: translateY(-3px);
 }
 .skill-card-top {
   display: flex;

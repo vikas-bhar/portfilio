@@ -537,7 +537,7 @@ export const defaultContent = siteContentSchema.parse({
     accentDark: '#e2ac3e',
     accentLight: '#805224',
     defaultTheme: 'dark',
-    animations: false,
+    animations: true,
     resumeEnabled: true,
   },
 });

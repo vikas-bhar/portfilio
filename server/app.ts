@@ -20,7 +20,6 @@ interface Options {
 export async function startContentServer(options: Options = {}) {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 1);
   app.use((req, res, next) => {
     let pathname: string;
     try {

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, LockKeyhole, Menu, Moon, Sun, X } from 'lucide-react';
 import { useSiteContent } from '../hooks/useSiteContent';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import Floating3DWrapper from './Floating3DWrapper';
 
 interface NavbarProps {
@@ -20,6 +22,9 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme }: NavbarPro
   const [activeSection, setActiveSection] = useState('');
   const headerRef = useRef<HTMLElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const site = useSiteContent();
+  const reducedMotion =
+    useMediaQuery('(prefers-reduced-motion: reduce)') || !site.content.settings.animations;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -123,49 +128,61 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme }: NavbarPro
           >
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
-          <button
+          <motion.button
             ref={menuToggleRef}
             className="icon-button mobile-menu-toggle"
+            whileTap={reducedMotion ? undefined : { scale: 0.9 }}
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
             aria-controls="site-navigation-menu"
           >
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
+          </motion.button>
         </div>
       </div>
-      {menuOpen && (
-        <nav className="mobile-nav paper-card" id="site-navigation-menu" aria-label="Menu navigation">
-          {navigation.map(({ id, label }, index) => (
-            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
-              <span className="mono">0{index + 1}</span>
-              {label}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            className="mobile-nav paper-card"
+            id="site-navigation-menu"
+            aria-label="Menu navigation"
+            initial={reducedMotion ? false : { opacity: 0, height: 0, rotateX: -15 }}
+            animate={{ opacity: 1, height: 'auto', rotateX: 0 }}
+            exit={{ opacity: 0, height: 0, rotateX: reducedMotion ? 0 : -15 }}
+            transition={{ duration: reducedMotion ? 0 : 0.25 }}
+            style={{ transformOrigin: 'top center' }}
+          >
+            {navigation.map(({ id, label }, index) => (
+              <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+                <span className="mono">0{index + 1}</span>
+                {label}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            ))}
+            <a
+              href="/admin"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
+              <LockKeyhole size={16} aria-hidden="true" />
+              Admin login
               <ArrowUpRight size={18} aria-hidden="true" />
             </a>
-          ))}
-          <a
-            href="/admin"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMenuOpen(false)}
-          >
-            <LockKeyhole size={16} aria-hidden="true" />
-            Admin login
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-          {content.settings.resumeEnabled && (
-            <button
-              onClick={() => {
-                setMenuOpen(false);
-                onOpenResume();
-              }}
-            >
-              View résumé <ArrowUpRight size={18} aria-hidden="true" />
-            </button>
-          )}
-        </nav>
-      )}
+            {content.settings.resumeEnabled && (
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenResume();
+                }}
+              >
+                View résumé <ArrowUpRight size={18} aria-hidden="true" />
+              </button>
+            )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
