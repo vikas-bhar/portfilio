@@ -21,12 +21,12 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 3000,
     strictPort: true,
-    allowedHosts: ['.e2b.app'],
+    allowedHosts: true,
   },
   preview: {
     host: '0.0.0.0',
     port: 4173,
     strictPort: true,
-    allowedHosts: ['.e2b.app'],
+    allowedHosts: true,
   },
 });

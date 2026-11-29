@@ -1,12 +1,10 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight, Box, Search, SearchX, X } from 'lucide-react';
 import { Github } from './SocialIcons';
-import { AnimatePresence, motion } from 'motion/react';
 import type { ProjectCategory } from '../data/portfolio';
 import ProjectCard from './ProjectCard';
 import TiltCard from './TiltCard';
 import Floating3DWrapper from './Floating3DWrapper';
-import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useSiteContent } from '../hooks/useSiteContent';
 import { matchesProjectSearch } from '../lib/projects';
 
@@ -26,8 +24,6 @@ export default function Projects() {
   const [activeFilter, setActiveFilter] = useState<'featured' | 'all' | ProjectCategory>('all');
   const [search, setSearch] = useState('');
   const searchInput = useRef<HTMLInputElement>(null);
-  const reducedMotion =
-    useMediaQuery('(prefers-reduced-motion: reduce)') || !content.settings.animations;
   const matches = (filter: typeof activeFilter, project: (typeof projects)[number]) =>
     filter === 'all' || (filter === 'featured' ? project.featured : project.category === filter);
   const searchedProjects = projects.filter((project) => matchesProjectSearch(project, search));
@@ -50,7 +46,7 @@ export default function Projects() {
               <p className="eyebrow section-eyebrow">
                 <span>01</span>
                 {copy.workEyebrow}
-                <Box size={13} className="motion-spin" aria-hidden="true" />
+                <Box size={13} aria-hidden="true" />
               </p>
             </Floating3DWrapper>
             <Floating3DWrapper depth={26} tiltIntensity={10} floatAmplitude={3} floatDelay={0.2}>
@@ -129,33 +125,22 @@ export default function Projects() {
             {visibleProjects.length === 1 ? 'project' : 'projects'}
           </p>
         </div>
-        <motion.div layout={!reducedMotion} className="project-grid" id="project-grid">
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                layout={!reducedMotion}
-                initial={reducedMotion ? false : { opacity: 0, scale: 0.9, y: 25 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.9, y: reducedMotion ? 0 : 25 }}
-                transition={
-                  reducedMotion ? { duration: 0 } : { duration: 0.35, delay: index * 0.04 }
-                }
+        <div className="project-grid" id="project-grid">
+          {visibleProjects.map((project, index) => (
+            <div key={project.id}>
+              <TiltCard
+                maxTilt={14}
+                scale={1.04}
+                glareOpacity={0.22}
+                perspective={1200}
+                floating
+                floatDelay={index * 0.25}
               >
-                <TiltCard
-                  maxTilt={14}
-                  scale={1.04}
-                  glareOpacity={0.22}
-                  perspective={1200}
-                  floating
-                  floatDelay={index * 0.25}
-                >
-                  <ProjectCard project={project} index={projects.indexOf(project)} />
-                </TiltCard>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                <ProjectCard project={project} index={projects.indexOf(project)} />
+              </TiltCard>
+            </div>
+          ))}
+        </div>
         {!visibleProjects.length && (
           <div className="project-empty paper-card">
             <SearchX size={28} strokeWidth={1.4} aria-hidden="true" />

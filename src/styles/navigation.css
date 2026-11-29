@@ -6,8 +6,7 @@
   top: 0;
   z-index: 50;
   height: 77px;
-  background: var(--header-bg);
-  backdrop-filter: blur(20px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 .header-inner {

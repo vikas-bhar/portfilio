@@ -47,7 +47,7 @@ export default function Contact() {
         >
           <p className="eyebrow section-eyebrow">
             <span>05</span> {siteCopy.contactEyebrow}
-            <MessageSquare size={13} className="motion-bounce" aria-hidden="true" />
+            <MessageSquare size={13} aria-hidden="true" />
           </p>
         </Floating3DWrapper>
         <div className="contact-grid">

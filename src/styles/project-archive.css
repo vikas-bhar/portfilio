@@ -107,7 +107,7 @@
   color: var(--text);
 }
 .site-shell .filter-button.active {
-  background: var(--gold) url('/paper-grain.svg');
+  background: var(--gold);
   color: var(--paper-ink);
   border-color: var(--gold);
 }
@@ -272,13 +272,9 @@
   flex-shrink: 0;
   width: 34px;
   height: 34px;
-  background: var(--gold) url('/paper-grain.svg');
+  background: var(--gold);
   color: var(--paper-ink);
   border-radius: 48% 53% 47% 60%;
-  transition: transform 180ms ease;
-}
-.project-read-more:is(:hover, :focus-visible) .project-open-icon {
-  transform: rotate(8deg);
 }
 .site-shell .project-expanded-details {
   border-top: 1px solid var(--line);
@@ -375,12 +371,7 @@
 .site-shell .project-footer .text-link {
   font-size: 12px;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-file:hover .project-artwork {
-    transform: translateY(-3px) rotate(0);
-    box-shadow: 3px 8px 12px #34220d55;
-  }
-}
+
 @media (max-width: 1199px) {
   .site-shell .project-grid {
     gap: 22px;

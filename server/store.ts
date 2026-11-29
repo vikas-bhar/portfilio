@@ -1,7 +1,20 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, open, readFile, rename, unlink, stat } from 'node:fs/promises';
 import { resolve, join, sep } from 'node:path';
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+
+export class BlobPreconditionFailedError extends Error {
+  constructor(message = 'Blob precondition failed') {
+    super(message);
+    this.name = 'BlobPreconditionFailedError';
+  }
+}
+
+// MOCKED — in-memory @vercel/blob stub, data lost on container sleep
+const memoryBlobStore = new Map<string, { body: string; etag: string }>();
+
+export function resetMemoryBlobStore() {
+  memoryBlobStore.clear();
+}
 
 export type StoreKey = 'published' | 'draft' | 'auth' | 'limits';
 export interface StoredValue<T> {
@@ -88,44 +101,37 @@ export class FileStore implements Store {
   }
 }
 
-/** All four records, including auth and drafts, must use a PRIVATE Blob store. */
+/** In-memory Map stub replacing @vercel/blob for local/container execution. */
 export class BlobStore implements Store {
   readonly mode = 'vercel-blob' as const;
   constructor(
     private token: string,
     private prefix = 'portfolio-cms/v1',
   ) {}
+  private pathFor(key: StoreKey) {
+    void this.token;
+    return `${this.prefix}/${key}.json`;
+  }
   async read<T>(key: StoreKey): Promise<StoredValue<T> | null> {
-    const result = await get(`${this.prefix}/${key}.json`, {
-      access: 'private',
-      token: this.token,
-      useCache: false,
-    });
-    if (!result) return null;
-    if (result.statusCode !== 200 || result.blob.size > 524_288) throw new StorageError();
+    const entry = memoryBlobStore.get(this.pathFor(key));
+    if (!entry) return null;
+    if (Buffer.byteLength(entry.body, 'utf8') > 524_288) throw new StorageError();
     return {
-      value: JSON.parse(await new Response(result.stream).text()) as T,
-      etag: result.blob.etag,
+      value: JSON.parse(entry.body) as T,
+      etag: entry.etag,
     };
   }
   async write<T>(key: StoreKey, value: T, expectedEtag: string | null) {
-    try {
-      await put(`${this.prefix}/${key}.json`, JSON.stringify(value), {
-        token: this.token,
-        access: 'private',
-        addRandomSuffix: false,
-        allowOverwrite: expectedEtag !== null,
-        ...(expectedEtag ? { ifMatch: expectedEtag } : {}),
-        contentType: 'application/json',
-        cacheControlMaxAge: 60,
-      });
-    } catch (error) {
-      if (error instanceof BlobPreconditionFailedError) throw new ConflictError();
-      // A conditional first-create must never silently overwrite another setup/publish.
-      if (expectedEtag === null && (await this.read(key).catch(() => null)))
-        throw new ConflictError();
-      throw new StorageError();
+    const path = this.pathFor(key);
+    const existing = memoryBlobStore.get(path);
+    if (expectedEtag === null) {
+      if (existing) throw new ConflictError();
+    } else if (!existing || existing.etag !== expectedEtag) {
+      throw new ConflictError();
     }
+    const body = JSON.stringify(value);
+    const etag = createHash('sha256').update(`${path}:${body}:${randomUUID()}`).digest('hex');
+    memoryBlobStore.set(path, { body, etag });
   }
 }
 

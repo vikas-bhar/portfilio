@@ -56,6 +56,7 @@ export function issueSession(
 function setCookie(res: ServerResponse, req: IncomingMessage, token: string, maxAge: number) {
   const secure = Boolean(
     process.env.VERCEL ||
+    process.env.RENDER ||
     header(req, 'x-forwarded-proto') === 'https' ||
     ('encrypted' in req.socket && req.socket.encrypted),
   );

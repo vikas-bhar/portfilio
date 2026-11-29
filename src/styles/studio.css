@@ -5,37 +5,14 @@
  */
 .site-shell {
   background-color: var(--bg);
-  /* A weathered rusty-gray wall behind the stationery, not a tint on the cards.
-   * Local grain and low-opacity rust/shade washes stay static and repeat down the page. */
-  background-image:
-    url('/paper-grain.svg'), radial-gradient(ellipse closest-side, var(--wall-rust), transparent),
-    radial-gradient(ellipse closest-side, var(--wall-shade), transparent);
-  background-size:
-    180px 180px,
-    1100px 1250px,
-    1450px 1650px;
-  background-position:
-    0 0,
-    -220px -280px,
-    480px 420px;
-  background-repeat: repeat;
+  background-image: none;
 }
 .site-shell .container {
   width: calc(100% - 96px);
   max-width: 1240px;
 }
-.site-shell > .ambient-background {
-  opacity: 0.16;
-}
-.site-shell > .cyber-matrix-wires {
-  opacity: 0.12;
-}
 .site-shell :is(.hero, .section, .site-footer) {
   background: transparent;
-}
-.site-shell :is(.hero, .about-section, .work-section, .contact-section)::before,
-.site-shell :is(.hero, .about-section, .work-section, .contact-section)::after {
-  background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 .site-shell .section {
   padding-block: 92px;
@@ -127,8 +104,7 @@
 .site-shell .site-header {
   height: 70px;
   border: 0;
-  background: var(--header-bg);
-  backdrop-filter: blur(14px);
+  background: var(--bg);
 }
 .site-shell .header-inner {
   border-bottom: 1px solid var(--line);
@@ -305,28 +281,10 @@
   font-size: var(--hero-name-size);
   max-width: 100%;
   padding: 0.03em 0.15em 0.16em 0.1em;
-  background: var(--gold) url('/paper-grain.svg');
+  background: var(--gold);
+  border-radius: 2px;
   transform: rotate(-3deg);
   overflow-wrap: anywhere;
-  clip-path: polygon(
-    0 4%,
-    15% 2%,
-    29% 4%,
-    45% 0,
-    67% 3%,
-    87% 0,
-    100% 3%,
-    99% 34%,
-    100% 63%,
-    99% 96%,
-    81% 98%,
-    62% 95%,
-    43% 100%,
-    24% 97%,
-    1% 99%,
-    0 72%,
-    1% 42%
-  );
 }
 .hero-name-part + .hero-name-part {
   margin-top: 4px;
@@ -393,16 +351,16 @@
 .notebook-print {
   position: relative;
   padding: 19px 17px 24px;
-  background: var(--paper) url('/paper-grain.svg');
+  background: var(--paper);
   color: var(--paper-ink);
   transform: rotate(5deg);
-  box-shadow: 8px 13px 24px #100d0966;
+  box-shadow: 6px 10px 20px #100d0944;
 }
 .notebook-backing {
   position: absolute;
   inset: 20px -5px 20px 5px;
   z-index: -1;
-  background: #b98938 url('/paper-grain.svg');
+  background: #b98938;
   transform: rotate(-5deg);
   box-shadow: 2px 4px 0 #100d0926;
 }
@@ -414,7 +372,7 @@
   top: -13px;
   width: 90px;
   height: 27px;
-  background: #d4ad65ba url('/paper-grain.svg');
+  background: #d4ad65ba;
   border-inline: 1px dashed #a8874e40;
   transform: rotate(-9deg);
 }
@@ -747,7 +705,7 @@
   height: 26px;
   top: -10px;
   left: calc(50% - 47px);
-  background: #cfa251b3 url('/paper-grain.svg');
+  background: #cfa251b3;
   transform: rotate(-4deg);
   pointer-events: none;
 }
@@ -964,7 +922,7 @@
 /* The native dialog keeps its focus/scroll behavior; its content uses the same paper files. */
 .site-shell .resume-dialog {
   border-radius: 0;
-  background-image: url('/paper-grain.svg');
+  background-image: none;
 }
 .site-shell .resume-dialog-header > div {
   min-width: 0;
@@ -984,7 +942,7 @@
   min-height: 40px;
 }
 .site-shell .resume-body {
-  background: #dfcdad url('/paper-grain.svg');
+  background: #dfcdad;
 }
 .site-shell .resume-profile h3 {
   font-family: var(--heading);
@@ -1028,13 +986,6 @@
 }
 .site-shell .resume-dialog-footer {
   font-size: 10px;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-card:hover .project-artwork {
-    transform: translateY(-4px) rotate(0);
-    box-shadow: 5px 14px 22px #100d0966;
-  }
 }
 @media (max-width: 1199px) {
   .site-shell .container {
