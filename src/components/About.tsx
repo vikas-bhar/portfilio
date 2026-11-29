@@ -27,7 +27,7 @@ export default function About() {
         >
           <p className="eyebrow section-eyebrow">
             <span>03</span> {copy.aboutEyebrow}
-            <Sparkles size={13} className="motion-spin" aria-hidden="true" />
+            <Sparkles size={13} aria-hidden="true" />
           </p>
         </Floating3DWrapper>
         <div className="about-grid">

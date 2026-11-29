@@ -41,7 +41,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
               <div className="availability">
                 <span className="status-dot" aria-hidden="true" />
                 {copy.availability}
-                <Sparkles size={13} className="motion-spin" aria-hidden="true" />
+                <Sparkles size={13} aria-hidden="true" />
               </div>
             </Floating3DWrapper>
             <Floating3DWrapper
@@ -211,7 +211,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
 
         <div className="hero-bottom">
           <a href={projectsVisible ? '#project' : '#main'} className="scroll-cue">
-            <span className="scroll-cue-icon motion-bounce">
+            <span className="scroll-cue-icon">
               <ArrowDown size={15} aria-hidden="true" />
             </span>
             <span className="mono">EXPLORE MY PROJECTS</span>

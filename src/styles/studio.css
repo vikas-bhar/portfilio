@@ -5,37 +5,14 @@
  */
 .site-shell {
   background-color: var(--bg);
-  /* A weathered rusty-gray wall behind the stationery, not a tint on the cards.
-   * Local grain and low-opacity rust/shade washes stay static and repeat down the page. */
-  background-image:
-    url('/paper-grain.svg'), radial-gradient(ellipse closest-side, var(--wall-rust), transparent),
-    radial-gradient(ellipse closest-side, var(--wall-shade), transparent);
-  background-size:
-    180px 180px,
-    1100px 1250px,
-    1450px 1650px;
-  background-position:
-    0 0,
-    -220px -280px,
-    480px 420px;
-  background-repeat: repeat;
+  background-image: none;
 }
 .site-shell .container {
   width: calc(100% - 96px);
   max-width: 1240px;
 }
-.site-shell > .ambient-background {
-  opacity: 0.16;
-}
-.site-shell > .cyber-matrix-wires {
-  opacity: 0.12;
-}
 .site-shell :is(.hero, .section, .site-footer) {
   background: transparent;
-}
-.site-shell :is(.hero, .about-section, .work-section, .contact-section)::before,
-.site-shell :is(.hero, .about-section, .work-section, .contact-section)::after {
-  background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 .site-shell .section {
   padding-block: 92px;

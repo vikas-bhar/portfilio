@@ -54,9 +54,11 @@ export function issueSession(
   return payload;
 }
 function setCookie(res: ServerResponse, req: IncomingMessage, token: string, maxAge: number) {
+  const forwardedProto = header(req, 'x-forwarded-proto').split(',')[0]?.trim().toLowerCase();
   const secure = Boolean(
     process.env.VERCEL ||
-    header(req, 'x-forwarded-proto') === 'https' ||
+    process.env.RENDER ||
+    forwardedProto === 'https' ||
     ('encrypted' in req.socket && req.socket.encrypted),
   );
   res.setHeader(

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vikas-bhardwaj-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '22'
+      - key: PORTFOLIO_DATA_DIR
+        value: .portfolio-data
+      - key: ADMIN_SETUP_KEY
+        generateValue: true

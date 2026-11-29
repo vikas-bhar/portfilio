@@ -80,7 +80,14 @@ function checkWriteOrigin(req: IncomingMessage) {
     throw new HttpError(403, 'This action must be made from the admin panel.');
   const origin = header(req, 'origin');
   if (!origin) return;
-  const hosts = new Set([header(req, 'host'), header(req, 'x-forwarded-host')].filter(Boolean));
+  const hosts = new Set(
+    [
+      header(req, 'host'),
+      ...header(req, 'x-forwarded-host')
+        .split(',')
+        .map((value) => value.trim()),
+    ].filter(Boolean),
+  );
   try {
     if (!hosts.has(new URL(origin).host)) throw new Error();
   } catch {
@@ -96,6 +103,11 @@ export function createApiHandler(store: Store, options: Options) {
     try {
       const path = new URL(req.url ?? '/', 'http://internal').pathname.replace(/\/$/, '');
       const method = req.method ?? 'GET';
+      if ((method === 'GET' || method === 'HEAD') && path === '/api/health') {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        return res.end(method === 'HEAD' ? undefined : JSON.stringify({ ok: true, status: 'healthy' }));
+      }
       const llmsFormat = llmsFormatForPath(path);
       if (llmsFormat) return serveLlms(req, res, store, llmsFormat);
       if (method === 'GET' && path === '/api/site')

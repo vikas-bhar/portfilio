@@ -8,8 +8,6 @@ import { SiteContext } from './context/site-context';
 import { siteContentSchema } from './lib/site-schema';
 import { defaultContent, navigation, profile, resumeFiles } from './data/portfolio';
 
-vi.mock('./components/Ambient3DBackground', () => ({ default: () => null }));
-
 describe('portfolio application', () => {
   it('renders the complete portfolio and valid navigation targets', () => {
     render(<App />);
