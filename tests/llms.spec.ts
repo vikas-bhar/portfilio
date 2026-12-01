@@ -69,3 +69,19 @@ test('offers anonymous read-only UTF-8 resources with Markdown parity and useful
   }
   expect((await request.get('/api/admin/draft')).status()).toBe(401);
 });
+
+test('serves robots.txt allowing AI crawlers to read public portfolio resources', async ({
+  request,
+}) => {
+  const response = await request.get('/robots.txt');
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('text/plain');
+  const body = await response.text();
+  expect(body).toContain('User-agent: *');
+  expect(body).toContain('User-agent: GPTBot');
+  expect(body).toContain('User-agent: ClaudeBot');
+  expect(body).toContain('Allow: /');
+  expect(body).toContain('Allow: /llms.txt');
+  expect(body).toContain('Disallow: /admin');
+});
+
