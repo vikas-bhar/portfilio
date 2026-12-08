@@ -571,3 +571,153 @@
     transform: none;
   }
 }
+
+/* Public code is a separate, honest index—not twelve additional finished-product claims. */
+.repository-archive {
+  margin-top: 56px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line-strong);
+}
+.repository-archive-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+}
+.repository-archive-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.repository-archive-heading h3 {
+  font-family: var(--heading);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.repository-archive-heading > div > p:last-child {
+  max-width: 650px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.repository-count {
+  margin-block: 20px 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.repository-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+  padding: 3px;
+  list-style: none;
+}
+.site-shell .repository-card {
+  padding: 24px;
+}
+.repository-card-heading {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.repository-card-heading h4 {
+  min-width: 0;
+  flex: 1 1 170px;
+  font-family: var(--mono);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.repository-card-heading h4 a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 40px;
+  overflow-wrap: anywhere;
+  text-underline-offset: 4px;
+}
+.repository-card-heading h4 a:hover {
+  text-decoration: underline;
+}
+.repository-card-heading svg {
+  flex-shrink: 0;
+}
+.repository-card-heading .paper-label {
+  margin-block: 7px;
+  font-size: 9px;
+}
+.repository-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+.repository-tags {
+  margin-block: 12px 0;
+}
+.site-shell .repository-tags > li {
+  font-size: 10px;
+  padding: 3px 6px;
+}
+.repository-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.repository-links .text-link,
+.repository-empty .text-link {
+  min-height: 40px;
+  font-size: 12px;
+}
+.repository-demo-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+.repository-evidence {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.repository-evidence summary {
+  min-height: 40px;
+  padding-block: 11px;
+  color: var(--text);
+  cursor: pointer;
+}
+.repository-evidence p {
+  margin-top: 6px;
+  line-height: 1.7;
+}
+.repository-empty {
+  margin-top: 8px;
+  font-size: 13px;
+}
+@media (max-width: 767px) {
+  .repository-archive-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .repository-search {
+    width: 100%;
+  }
+  .repository-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .site-shell .repository-card {
+    padding: 22px 19px;
+  }
+}

@@ -10,6 +10,8 @@ The uploaded portfolio is organized into a runnable React/Vite/TypeScript projec
 | `src/App.tsx`                                 | Published section order/visibility, theme, résumé state, preserved global motion                             |
 | `src/components/SiteProvider.tsx`             | Validated public content or authenticated draft preview, live refresh, metadata/accent settings              |
 | `src/context/`, `src/hooks/useSiteContent.ts` | Shared editable content state; factory fallback for isolated component rendering                             |
+| `src/data/public-repositories.ts`             | Reviewed public GitHub repository identities, demo associations and evidence states; not a live sync         |
+| `src/lib/repository-review.ts`                | Explicit idempotent working-copy import; no automatic publication or factory overwrite                       |
 | `src/data/portfolio.ts`                       | Validated **factory** profile, eleven projects, capabilities, milestones, ordered sections, copy, appearance |
 | `src/lib/site-schema.ts`                      | Shared Zod validation and content/record/session types                                                       |
 | `server/start.ts`, `server/app.ts`            | Full same-origin development or production-preview server; Express plus Vite middleware in development       |
@@ -30,7 +32,7 @@ The original section components remain under `src/components/`: Hero, Navbar, Pr
 - `PaperIcon.tsx` supplies decorative, assistive-technology-hidden mounted icon prints for capabilities, About focus areas, milestones, and Contact. Public cards reuse the Projects stationery primitives without replacing their semantic markup, editable data, or original motion wrappers.
 - `ProjectCover.tsx`, `src/lib/project-images.ts`, and `public/projects/*.svg` supply eleven local illustrations, safe owner-configured images, category defaults for new projects, and a missing-image fallback.
 - `ProjectPreview.tsx` still supports genuine UI captures or an explicitly labeled diagram fallback; illustration covers are not passed off as screenshots.
-- `ProjectActions.tsx` distinguishes verified/provided/unavailable demos and public/private/unverified source. Profile links are not disguised as project source.
+- `ProjectActions.tsx` distinguishes verified/provided/unavailable demos and public/private/unverified source. `PublicRepositories.tsx` renders the separate searchable source index and `PublicRepositoriesEditor.tsx` edits it through the same CMS workflow. Profile links are not disguised as project source.
 - `src/lib/resume.ts` and `resume-html.ts` share runtime text/print output with the API and factory generator.
 - `src/lib/llms.ts` and `server/llms.ts` generate and serve the published `/llms.txt`, `/llms-full.txt`, and `/index.md` resources, with visible-section/project filtering, honest evidence, draft isolation, and GET/HEAD support. Public HTML/HTTP discovery and the footer's AI text link point to them; Vercel rewrites use the same API runtime. See [AI reading resources](AI_READING.md).
 - `scripts/generate-resume.ts` generates factory reference HTML/TXT under `public/resume/`; runtime links use the CMS API.

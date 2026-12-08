@@ -1,5 +1,6 @@
 import type { Project, SiteContent } from './site-schema';
 import { projectIllustration } from './project-images';
+import { repositoryStatusLabels } from './repositories';
 
 export const llmsPaths = {
   index: '/llms.txt',
@@ -36,7 +37,7 @@ function identity(content: SiteContent) {
 
 function resources(content: SiteContent) {
   return list([
-    `- ${link('Complete portfolio text', llmsPaths.full)}: Full published profile, visible projects, capabilities, About, experience, and evidence notes in Markdown.`,
+    `- ${link('Complete portfolio text', llmsPaths.full)}: Full published profile, visible projects and public repositories, capabilities, About, experience, and evidence notes in Markdown.`,
     `- ${link('Markdown page', llmsPaths.markdown)}: The same complete portfolio as a text/markdown resource; no JavaScript required.`,
     ...(content.settings.resumeEnabled
       ? [
@@ -149,6 +150,30 @@ export function createLlmsFull(content: SiteContent): string {
           `${projects.length} visible ${projects.length === 1 ? 'project' : 'projects'}; ${projects.filter((project) => project.featured).length} featured.`,
           ...projects.map((project) => projectText(project, content)),
         );
+        const repositories = content.publicRepositories.filter((repository) => repository.visible);
+        if (repositories.length)
+          sections.push(
+            '### Public repositories & demos',
+            `${repositories.length} public repositories, listed separately from finished-product case studies. Public source does not imply a working web demo.`,
+            ...repositories.map((repository) =>
+              document([
+                `#### ${text(repository.name)}`,
+                list([
+                  `- Source: ${link('Public GitHub repository', repository.url)}.`,
+                  field('Contents', repositoryStatusLabels[repository.status]),
+                  field('Description', repository.description),
+                  field('Technologies', repository.tags.join(' | ')),
+                  ...(repository.checkedOn
+                    ? [field('Repository reviewed on', repository.checkedOn)]
+                    : []),
+                  repository.demo.availability === 'unavailable'
+                    ? field('Web demo', `Unavailable — ${repository.demo.reason}`)
+                    : `- Web demo: ${link('Provided Vercel demo', repository.demo.url)} — ${repository.demo.availability === 'verified' ? `public page checked ${repository.demo.verifiedOn}; not an end-to-end product test.` : `unverified. ${text(repository.demo.reason)}`}`,
+                  field('Evidence and limitations', repository.evidenceNote),
+                ]),
+              ]).trimEnd(),
+            ),
+          );
         break;
       }
       case 'my-skill':

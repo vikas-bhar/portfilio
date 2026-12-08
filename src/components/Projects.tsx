@@ -3,6 +3,7 @@ import { ArrowUpRight, Box, Search, SearchX, X } from 'lucide-react';
 import { Github } from './SocialIcons';
 import type { ProjectCategory } from '../data/portfolio';
 import ProjectCard from './ProjectCard';
+import PublicRepositories from './PublicRepositories';
 import TiltCard from './TiltCard';
 import Floating3DWrapper from './Floating3DWrapper';
 import { useSiteContent } from '../hooks/useSiteContent';
@@ -171,6 +172,7 @@ export default function Projects() {
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
+        <PublicRepositories />
       </div>
     </section>
   );

@@ -20,6 +20,12 @@ export async function readPublished(store: Store): Promise<ContentRecord> {
     ? { ...stored.value, content: siteContentSchema.parse(stored.value.content) }
     : initialRecord();
 }
+export async function readDraft(store: Store): Promise<DraftRecord | null> {
+  const stored = await store.read<DraftRecord>('draft');
+  return stored
+    ? { ...stored.value, content: siteContentSchema.parse(stored.value.content) }
+    : null;
+}
 export async function publish(store: Store, content: SiteContent, expectedRevision: string) {
   const stored = await store.read<ContentRecord>('published');
   if ((stored?.value.revision ?? 'initial') !== expectedRevision) throw new ConflictError();

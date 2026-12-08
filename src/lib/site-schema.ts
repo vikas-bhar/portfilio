@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { repositoryUrlKey } from './repositories';
 
 const text = (max = 1000) => z.string().trim().max(max);
 const requiredText = (max = 200) => text(max).min(1, 'This field is required.');
@@ -95,6 +96,19 @@ export const projectSchema = z.object({
   screenshot: projectScreenshotSchema.optional(),
 });
 
+export const publicRepositorySchema = z.object({
+  id,
+  name: requiredText(160),
+  url: githubUrl,
+  description: requiredText(1500),
+  status: z.enum(['code', 'readme-only', 'empty']),
+  tags: z.array(requiredText(100)).max(8),
+  visible: z.boolean(),
+  checkedOn: date.optional(),
+  demo: projectDemoSchema,
+  evidenceNote: text(2000),
+});
+
 export const sectionIds = [
   'home',
   'project',
@@ -177,6 +191,8 @@ export const siteContentSchema = z
       about: z.array(requiredText(2000)).min(1).max(8),
     }),
     projects: z.array(projectSchema).min(1).max(60),
+    // Older publications stay authoritative; reviewed links are imported deliberately in Admin.
+    publicRepositories: z.array(publicRepositorySchema).max(60).default([]),
     skillGroups: z
       .array(
         z.object({
@@ -224,7 +240,13 @@ export const siteContentSchema = z
     }),
   })
   .superRefine((content, context) => {
-    for (const key of ['projects', 'skillGroups', 'milestones', 'sections'] as const) {
+    for (const key of [
+      'projects',
+      'publicRepositories',
+      'skillGroups',
+      'milestones',
+      'sections',
+    ] as const) {
       const ids = content[key].map((item) => item.id);
       if (new Set(ids).size !== ids.length)
         context.addIssue({
@@ -233,6 +255,15 @@ export const siteContentSchema = z
           message: 'Every item must have a unique ID.',
         });
     }
+    const repositoryUrls = content.publicRepositories.map((repository) =>
+      repositoryUrlKey(repository.url),
+    );
+    if (new Set(repositoryUrls).size !== repositoryUrls.length)
+      context.addIssue({
+        code: 'custom',
+        path: ['publicRepositories'],
+        message: 'List each public repository only once.',
+      });
     if (content.sections[0]?.id !== 'home' || !content.sections[0]?.visible)
       context.addIssue({
         code: 'custom',
@@ -262,6 +293,7 @@ export const siteContentSchema = z
     profile: { ...content.profile, headline: `${content.profile.name} — ${content.profile.role}` },
   }));
 
+export type PublicRepository = z.infer<typeof publicRepositorySchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type ProjectCategory = Project['category'];
 export type ProjectDemo = z.infer<typeof projectDemoSchema>;

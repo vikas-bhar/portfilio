@@ -1,9 +1,9 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { z, ZodError } from 'zod';
-import { siteContentSchema, type DraftRecord } from '../src/lib/site-schema';
+import { siteContentSchema } from '../src/lib/site-schema';
 import { createResumeText, resumeFileStem } from '../src/lib/resume';
 import { createResumeHtml } from '../src/lib/resume-html';
-import { readPublished, publish, writeDraft } from './content';
+import { readDraft, readPublished, publish, writeDraft } from './content';
 import { llmsFormatForPath, serveLlms } from './llms';
 import { ConflictError, StorageError, type Store } from './store';
 import {
@@ -120,9 +120,9 @@ export function createApiHandler(store: Store, options: Options) {
           const auth = (await store.read<AuthRecord>('auth'))?.value;
           if (!auth || !readSession(req, auth))
             throw new HttpError(401, 'Sign in to view a draft résumé.');
-          const draft = await store.read<DraftRecord>('draft');
+          const draft = await readDraft(store);
           if (!draft) throw new HttpError(404, 'Save a draft before previewing the résumé.');
-          record = draft.value;
+          record = draft;
         }
         const { content } = record;
         if (!content.settings.resumeEnabled)
@@ -213,13 +213,13 @@ export function createApiHandler(store: Store, options: Options) {
       if (method === 'GET' && path === '/api/admin/content')
         return json(res, 200, {
           published: await readPublished(store),
-          draft: (await store.read<DraftRecord>('draft'))?.value ?? null,
+          draft: await readDraft(store),
         });
       if (method === 'GET' && path === '/api/admin/draft') {
-        const draft = await store.read<DraftRecord>('draft');
+        const draft = await readDraft(store);
         if (!draft)
           throw new HttpError(404, 'Save a draft in the admin panel before opening its preview.');
-        return json(res, 200, draft.value);
+        return json(res, 200, draft);
       }
       if (method === 'PUT' && path === '/api/admin/draft') {
         const data = draftSchema.parse(await readJson(req));

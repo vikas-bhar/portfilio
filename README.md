@@ -2,7 +2,8 @@
 
 A responsive **Full-Stack & Applied AI Product Engineer** portfolio built with React, TypeScript, Vite, Motion, and Three.js, plus a password-protected, server-backed content editor.
 
-- **11 projects:** four priority flagships plus seven restored earlier projects. All are visible by default; the Featured filter selects the four flagships.
+- **11 case studies:** four priority flagships plus seven restored earlier projects. All are visible by default; the Featured filter selects the four flagships.
+- **12 public repositories:** a separate searchable source index with exact GitHub links, six checked Vercel pages, one explicitly unverified Chess URL, and honest source-only / README-only / empty states.
 - **Simple, illustrated cards:** each project has a lightweight local image, a brief description, and an individual, accessible **Show more / Show less** for the full story and evidence notes. The images are labeled illustrations, not working-product screenshots.
 - **Consistent editorial UI:** Projects, capabilities, About, milestones, Contact, the menu, footer, and résumé viewer share parchment cards, mounted illustrations/icons, mustard labels, and dark chips. The cut-paper introduction, optional How I approach a project details, responsive searchable archive, and original motion remain.
 - **Whole-site administration:** projects, ordering/visibility, profile/contact links, hero, capabilities, About, experience, section order/copy, theme accents, motion, metadata, and résumé settings.
@@ -12,7 +13,7 @@ A responsive **Full-Stack & Applied AI Product Engineer** portfolio built with R
 
 ## Run locally
 
-Use Node.js **22.13+** (Node 22 LTS recommended) and npm:
+Use Node.js **22.13+** (Node 22 LTS recommended) and npm. The GitHub Actions workflow selects Node **22** explicitly, matching the local `.nvmrc`, so CI setup does not depend on locating a version file in the runner checkout:
 
 ```bash
 npm ci
@@ -87,6 +88,10 @@ The flagships stay first and featured:
 4. **Rasa by Gulab — Direct-Ordering Prototype:** Next.js hospitality concept, **not an official restaurant launch or a proven commercial outcome**.
 
 Restored earlier work: **Venus AI, Sheet Craft, PrepStudy Platform, Arora Tech, MS Fast Food Point, LSSS School, Rahat Hospital & Research Centre**. Rasa is one project, not a duplicate older deployment.
+
+Public source now includes **Rasa by Gulab**, also linked from its existing flagship card. The separate repository index adds Allu/Farmer’s Life, SkillPath AI (`learn-skill-`), LeadScout, PM Shri High School Sirah, this portfolio, Wizard Chess, ShieldAd, agent-bucket, and the honestly labeled placeholder repositories—without claiming twelve additional completed products. Rasa is not duplicated as a case study. **Rahat’s demo now uses the supplied `rahat-hospital-reserch-centre-w9oe.vercel.app` replacement**, whose public page loads; no appointment or medical-service availability was tested.
+
+The reviewed source/demo mapping is in `src/data/public-repositories.ts`. It is not live GitHub/Vercel synchronization. Existing stored CMS content remains authoritative: after deployment, use **☰ → Admin login → Projects → Import reviewed GitHub & Vercel links → Save draft → Preview → Publish** to add the reviewed index and recognized legacy link corrections without a factory reset. Existing repository rows/custom links/copy are preserved. The same Projects panel supports per-row edits, visibility, order and evidence states.
 
 Missing or mismatched deployments remain labeled unavailable. Source links are never guessed, private repositories are not presented as public, and a GitHub profile is never relabeled as project source. Each unavailable source has a project-specific email request.
 

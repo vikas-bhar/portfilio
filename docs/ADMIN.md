@@ -17,7 +17,20 @@ The editor uses a real server. It is not a password check in frontend code and d
 | Overview           | Draft/published status, private preview, JSON backup/import, published/factory recovery                                                                                                                                                                |
 | Security           | Password change, session/storage information, sign out                                                                                                                                                                                                 |
 
-Home stays first and visible. Input limits and accessibility-oriented accent validation are enforced on the server as well as in the editor. New projects start hidden. Existing factory content retains all eleven projects, with the four flagships featured.
+Home stays first and visible. Input limits and accessibility-oriented accent validation are enforced on the server as well as in the editor. New projects start hidden. Existing factory content retains all eleven projects, with the four flagships featured, and a separate twelve-repository public-code index.
+
+## Public repositories and reviewed-link import
+
+Under **Projects → Public repositories & demos**, open **Edit public repository links** to edit the separate source index. Rows have exact GitHub URLs, factual descriptions, source-code/README-only/empty labels, optional review dates, technologies, demo availability and evidence notes. You can add/remove/reorder or hide rows; a new row starts hidden with no claimed demo. The public source index has its own search and does not inflate the eleven case-study count. Hiding the Projects section also hides the public index and its AI-text projection.
+
+Older saved publications and private drafts deliberately load with an empty index instead of automatically inheriting factory links. After deploying this update:
+
+1. Sign in via **☰ → Admin login → Projects**.
+2. Choose **Import reviewed GitHub & Vercel links**. Review the counts and any ID/60-row-limit conflicts. This is a local working-copy change, not an API sync or a publish operation.
+3. The import appends missing exact public repository URLs and updates only recognized legacy Kisan/Rasa/Sheet Craft/Rahat links. It never replaces an existing repository row, custom project URL, profile, project order/visibility, or custom narrative. Repeating the import does not duplicate rows. Known stale factory evidence/context can be replaced only when it still matches the old default.
+4. Review individual rows, then **Save draft → Preview → Publish**. Check the signed-out page, résumé, and `/llms-full.txt` afterward.
+
+Do **not** restore all factory content to add repository links. Neither a code deploy nor this import silently changes an existing live publication. Link-check dates mean public-page retrieval only, not full product validation; a provided but unverified demo must keep that label. Public GitHub visibility also does not establish a license grant or production readiness.
 
 ## Local owner setup
 
@@ -107,7 +120,7 @@ Use HTTPS in production. Open admin in a new tab when previewing inside an ifram
 
 - **Export content JSON** backs up the working content only. **Import** validates and replaces the working copy; save/publish remain separate actions.
 - **Start from published** replaces the working copy, not the live publication. Save a new draft to replace an existing saved draft.
-- **Restore factory content** loads the original eleven-project data into the working copy and requires explicit confirmation. It does not erase authentication.
+- **Restore factory content** loads the eleven-project and reviewed public-repository factory data into the working copy and requires explicit confirmation. It does not erase authentication.
 - Changing the factory TypeScript data and redeploying does **not** overwrite existing stored content.
 - There is no public password-reset endpoint or default recovery password. If the password is lost, the server/store owner must back up content, remove only the private auth record through trusted hosting/storage access, configure a fresh private bootstrap key, and repeat setup. Preserve draft/published records. Never provide a reset path that anyone visiting the site can use.
 

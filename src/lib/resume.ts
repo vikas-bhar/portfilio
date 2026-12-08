@@ -1,5 +1,6 @@
 import { defaultContent } from '../data/portfolio';
 import type { SiteContent } from './site-schema';
+import { repositoryStatusLabels } from './repositories';
 
 export function createResumeText(content: SiteContent = defaultContent): string {
   const { profile, skillGroups, milestones } = content;
@@ -32,6 +33,23 @@ export function createResumeText(content: SiteContent = defaultContent): string 
       );
     })
     .join('\n\n');
+  const repositoryRows = content.publicRepositories.filter((repository) => repository.visible);
+  const repositories = repositoryRows.length
+    ? `\nPUBLIC REPOSITORIES & DEMOS\n--------------------\nSource index, not additional finished-product claims.\n\n${repositoryRows
+        .map((repository) =>
+          [
+            `${repository.name} — ${repositoryStatusLabels[repository.status]}`,
+            repository.description,
+            `GitHub: ${repository.url}`,
+            ...(repository.checkedOn ? [`Repository reviewed: ${repository.checkedOn}`] : []),
+            repository.demo.availability === 'unavailable'
+              ? `Web demo: unavailable — ${repository.demo.reason}`
+              : `Web demo: ${repository.demo.url} (${repository.demo.availability === 'verified' ? `public page checked ${repository.demo.verifiedOn}; not a full product test` : `unverified — ${repository.demo.reason}`})`,
+            ...(repository.evidenceNote ? [`Limits: ${repository.evidenceNote}`] : []),
+          ].join('\n'),
+        )
+        .join('\n\n')}\n`
+    : '';
   const experience = milestones
     .map((milestone) => `${milestone.title}\n${milestone.organization}\n${milestone.description}`)
     .join('\n\n');
@@ -56,7 +74,7 @@ ${skills}
 PROJECTS & SELECTED WORK
 --------------------
 ${work}
-
+${repositories}
 EXPERIENCE & MILESTONES
 --------------------
 ${experience}

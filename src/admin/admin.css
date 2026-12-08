@@ -1678,3 +1678,41 @@
   border: 1px solid var(--admin-line);
   border-radius: 8px;
 }
+
+/* Public source links stay inside the existing authenticated publishing workspace. */
+.admin-review-import {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 16px;
+}
+.admin-review-import .admin-field-help {
+  flex: 1 1 220px;
+}
+.admin-repository-details {
+  border-top: 1px solid var(--admin-line);
+  margin-top: 18px;
+}
+.admin-repository-details > summary {
+  padding-block: 16px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.admin-repository-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 8px 20px;
+}
+.admin-repository-controls > .admin-field {
+  flex: 1 1 240px;
+  margin: 0;
+}
+.admin-repository-fields {
+  display: grid;
+  gap: 16px;
+}

@@ -163,12 +163,19 @@ test('keeps missing captures and unavailable links honest, including older proje
   await expect(card.getByText('Working-UI capture pending')).toBeVisible();
   for (const project of projects) {
     const projectCard = grid.getByRole('article', { name: project.title });
-    await expect(projectCard.getByRole('button', { name: /GitHub/ })).toBeDisabled();
-    await expect(projectCard.getByRole('link', { name: /^GitHub/ })).toHaveCount(0);
-    const request = await projectCard
-      .getByRole('link', { name: `Request source access for ${project.title}` })
-      .getAttribute('href');
-    expect(new URL(request!).searchParams.get('subject')).toContain(project.title);
+    if (project.source.availability === 'public') {
+      await expect(
+        projectCard.getByRole('link', { name: `GitHub: ${project.title}` }),
+      ).toHaveAttribute('href', project.source.url);
+      await expect(projectCard.getByRole('link', { name: /Request source access/ })).toHaveCount(0);
+    } else {
+      await expect(projectCard.getByRole('button', { name: /GitHub/ })).toBeDisabled();
+      await expect(projectCard.getByRole('link', { name: /^GitHub/ })).toHaveCount(0);
+      const request = await projectCard
+        .getByRole('link', { name: `Request source access for ${project.title}` })
+        .getAttribute('href');
+      expect(new URL(request!).searchParams.get('subject')).toContain(project.title);
+    }
     if (project.demo.availability !== 'unavailable')
       await expect(
         projectCard.getByRole('link', { name: `Live Demo: ${project.title}` }),

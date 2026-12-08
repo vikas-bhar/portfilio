@@ -2,6 +2,7 @@ import { defaultContent } from '../data/portfolio';
 import type { SiteContent } from './site-schema';
 import { resumeFileStem } from './resume';
 import { createSourceRequestLink } from './projects';
+import { repositoryStatusLabels } from './repositories';
 
 export function createResumeHtml(content: SiteContent = defaultContent, preview = false): string {
   const { profile, projects, skillGroups, milestones } = content;
@@ -40,6 +41,17 @@ export function createResumeHtml(content: SiteContent = defaultContent, preview 
     <div class="project-links">${demo}${source}</div>
     <p class="verification">${escape(project.evidenceNote)}</p>
   </article>`;
+    })
+    .join('');
+
+  const repositoryRows = content.publicRepositories.filter((repository) => repository.visible);
+  const repositories = repositoryRows
+    .map((repository) => {
+      const demo =
+        repository.demo.availability === 'unavailable'
+          ? `<span>Web demo: unavailable — ${escape(repository.demo.reason)}</span>`
+          : `<a href="${escape(repository.demo.url)}" target="_blank" rel="noopener noreferrer">${repository.demo.availability === 'verified' ? 'Vercel demo' : 'Demo (unverified)'}</a><span>${repository.demo.availability === 'verified' ? `Public page checked ${escape(repository.demo.verifiedOn)}; not a full product test.` : escape(repository.demo.reason)}</span>`;
+      return `<div class="repository-row"><h3>${escape(repository.name)}</h3><p class="context">${escape(repositoryStatusLabels[repository.status])}${repository.checkedOn ? ` · repository reviewed ${escape(repository.checkedOn)}` : ''}</p><p>${escape(repository.description)}</p><div class="project-links"><a href="${escape(repository.url)}" target="_blank" rel="noopener noreferrer">GitHub source</a>${demo}</div><p class="verification">${escape(repository.evidenceNote)}</p></div>`;
     })
     .join('');
 
@@ -92,6 +104,7 @@ export function createResumeHtml(content: SiteContent = defaultContent, preview 
     .tech { color: #4e6b55; font-size: 10px; margin: 3px 0 7px; }
     .project-links { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 10px; color: #536158; margin-top: 8px; }
     .verification { font-size: 9px; margin-top: 6px; }
+    .repository-row { break-inside: avoid; margin-bottom: 16px; }
     .milestone { break-inside: avoid; margin-bottom: 14px; }
     .milestone > p:last-child { margin-top: 5px; }
     .print-note { text-align: center; margin: 18px auto 0; max-width: 600px; color: #68796a; font-size: 11px; }
@@ -123,6 +136,7 @@ export function createResumeHtml(content: SiteContent = defaultContent, preview 
     <section aria-labelledby="summary"><h2 id="summary">Professional summary</h2><p>${escape(profile.summary)}</p></section>
     <section aria-labelledby="skills"><h2 id="skills">Technical capabilities</h2><div class="skills">${skills}</div></section>
     <section aria-labelledby="work"><h2 id="work">Projects &amp; selected work</h2>${work}</section>
+    ${repositoryRows.length ? `<section aria-labelledby="repositories"><h2 id="repositories">Public repositories &amp; demos</h2><p class="context">Source index, not additional finished-product claims.</p>${repositories}</section>` : ''}
     <section aria-labelledby="experience"><h2 id="experience">Experience & milestones</h2>${experience}</section>
   </main>
   <p class="print-note">Choose “Save as PDF” in your browser’s print dialog to save a PDF copy.</p>

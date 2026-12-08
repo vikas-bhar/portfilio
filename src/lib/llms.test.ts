@@ -47,6 +47,36 @@ describe('LLM-readable public portfolio', () => {
     expect(full).not.toMatch(/[ \t]+$/m);
   });
 
+  it('exports visible public repository links, exact identities, contents states and demo limitations', () => {
+    const full = createLlmsFull(defaultContent);
+    expect(full).toContain('12 public repositories, listed separately');
+    for (const repository of defaultContent.publicRepositories) {
+      expect(full).toContain(`#### ${repository.name}`);
+      expect(full).toContain(repository.url);
+      expect(readable(full)).toContain(repository.description);
+      expect(readable(full)).toContain(repository.evidenceNote);
+      if (repository.demo.availability === 'unavailable') {
+        expect(readable(full)).toContain(repository.demo.reason);
+      } else expect(full).toContain(repository.demo.url);
+    }
+    expect(full).toContain('Contents: README only');
+    expect(full).toContain('Contents: Empty repository');
+    expect(full).toContain('unverified.');
+  });
+
+  it('does not revive hidden repositories or an empty published index from factory data', () => {
+    const modified = content();
+    modified.publicRepositories[0]!.visible = false;
+    expect(createLlmsFull(modified)).not.toContain('https://github.com/vikas-bhar/allu');
+    modified.publicRepositories = [];
+    expect(createLlmsFull(modified)).not.toContain('### Public repositories & demos');
+    modified.publicRepositories = structuredClone(defaultContent.publicRepositories);
+    modified.sections.find((section) => section.id === 'project')!.visible = false;
+    const hiddenSection = createLlmsFull(modified);
+    expect(hiddenSection).not.toContain('### Public repositories & demos');
+    expect(hiddenSection).not.toContain('https://github.com/vikas-bhar/allu');
+  });
+
   it('includes profile, build approach, skill groups, About, focus areas and milestones', () => {
     const full = createLlmsFull(defaultContent);
     const { profile, copy } = defaultContent;
