@@ -35,7 +35,7 @@ PROJECTS & SELECTED WORK
    Impact: Built for DTU’s SEVA2026 Challenge around low-connectivity rural use. The live onboarding offers English, Hindi, Dogri, and Urdu.
    Live demo: https://kisan-saathi-indol.vercel.app (public page checked 2026-11-11)
    GitHub: Private repository — request access: vbvoxe@gmail.com
-   Verification: Public onboarding retrieved; Expo web build confirmed in Vercel. Offline and ML behavior have not been independently tested.
+   Verification: Public onboarding retrieved; the supplied Vercel export now maps this deployment to kaasin-sathi. The Expo web stack was confirmed in the earlier review. Offline and ML behavior have not been independently tested.
 
 2. AEO Pulse
    Live telemetry gateway
@@ -64,8 +64,8 @@ PROJECTS & SELECTED WORK
    Architecture: Next.js menu and cart experience, a WhatsApp order handoff, and a Vercel deployment. Sample business details are explicitly labeled in the prototype.
    Impact: Makes a direct-ordering customer journey tangible for hospitality pitches. It is a concept—not a confirmed client launch or a claim of realized fee savings.
    Live demo: https://rasa-by-gulab.vercel.app (public page checked 2026-11-11)
-   GitHub: Private repository — request access: vbvoxe@gmail.com
-   Verification: Public concept page, menu, and ordering controls retrieved. No order was submitted and no commercial outcome is claimed.
+   GitHub: https://github.com/vikas-bhar/RASA-by-Gulab
+   Verification: Public concept page, menu, and ordering controls retrieved; the exact GitHub repository is now confirmed public. No order was submitted and no commercial outcome is claimed.
 
 5. Venus AI
    Earlier project · original demo needs a new URL
@@ -80,7 +80,7 @@ PROJECTS & SELECTED WORK
    Next.js | React | Spreadsheets
    An AI-assisted workspace for turning text, files, and images into organized Google Sheets, with a guest/offline demo entry.
    Live demo: https://sheet-craft-two.vercel.app (public page checked 2026-11-11)
-   GitHub: Unverified — request a walkthrough: vbvoxe@gmail.com
+   GitHub: Private repository — request access: vbvoxe@gmail.com
    Verification: Public sign-in and guest-demo landing page retrieved. Google account access and spreadsheet-writing behavior were not tested.
 
 7. PrepStudy Platform
@@ -116,12 +116,100 @@ PROJECTS & SELECTED WORK
    Verification: The original custom domain littlestarseniorsecondaryschooljuria.com could not be retrieved. The previously supplied Vercel alternative was retrieved successfully. Portal login and institutional claims were not tested.
 
 11. Rahat Hospital & Research Centre
-   Earlier project · deployment unavailable
+   Earlier project · replacement public page checked
    React | TypeScript | Healthcare
    A healthcare information portal concept for clinical departments, medical services, consultation details, and emergency-care access.
-   Live demo: Unavailable — The previously supplied deployment currently returns DEPLOYMENT_NOT_FOUND.
-   GitHub: Unverified — request a walkthrough: vbvoxe@gmail.com
-   Verification: Project retained, but its deployment returned a Vercel 404 / DEPLOYMENT_NOT_FOUND page on 2026-11-11. No medical-service availability is implied.
+   Live demo: https://rahat-hospital-reserch-centre-w9oe.vercel.app/ (public page checked 2026-11-11)
+   GitHub: Private repository — request access: vbvoxe@gmail.com
+   Verification: The replacement Vercel URL from the supplied dashboard now loads a public departments, doctor-directory, and appointment-entry page. The old URL’s 404 does not apply to this replacement. No appointment was submitted; medical-service availability, affiliation, and backend behavior are not verified.
+
+PUBLIC REPOSITORIES & DEMOS
+--------------------
+Source index, not additional finished-product claims.
+
+allu — Source code
+Farmer’s Life: a Three.js farm simulation with planting, watering, harvesting, and clock-based crop growth.
+GitHub: https://github.com/vikas-bhar/allu
+Repository reviewed: 2026-11-11
+Web demo: https://allu-eight.vercel.app/ (public page checked 2026-11-11; not a full product test)
+Limits: Public repository metadata, README, and package manifest reviewed. The Vercel dashboard export matches this repository; the public farm page was retrieved. Gameplay and saved-state behavior were not independently tested.
+
+learn-skill- — Source code
+SkillPath AI: an adaptive-learning application with diagnostic assessments, skill roadmaps, study notes, and a persistent demo mode.
+GitHub: https://github.com/vikas-bhar/learn-skill-
+Repository reviewed: 2026-11-11
+Web demo: https://learn-skill-rho.vercel.app/ (public page checked 2026-11-11; not a full product test)
+Limits: Public README and package manifest reviewed. The exact trailing-hyphen repository matches both the GitHub homepage and Vercel export. The landing page was retrieved; AI generation, sign-in, and cloud sync were not tested.
+
+leadscout — Source code
+A freelancer client-discovery application presenting business-gap analysis and draft outreach pitches.
+GitHub: https://github.com/vikas-bhar/leadscout
+Repository reviewed: 2026-11-11
+Web demo: https://leadscout-ashy.vercel.app/ (public page checked 2026-11-11; not a full product test)
+Limits: Public repository and package manifest reviewed; the GitHub homepage and Vercel export agree. The public page explicitly labels sample leads and pitches. No live scan, outreach, payment, or claimed performance was verified. This is not Kisan Sathi’s differently named source.
+
+Govt-HS-Sirah- — Source code
+A PM Shri High School Sirah information-site project with notices, a photo gallery, and a school magazine.
+GitHub: https://github.com/vikas-bhar/Govt-HS-Sirah-
+Repository reviewed: 2026-11-11
+Web demo: https://govths-sirah.vercel.app/ (public page checked 2026-11-11; not a full product test)
+Limits: The exact repository is linked in the Vercel export; its public page, README, and package manifest were reviewed. The README says shared Supabase publishing still needs configuration. No school endorsement or production administration is implied. This is separate from LSSS School.
+
+portfilio — Source code
+This React and TypeScript portfolio, with an Express content API, authenticated draft publishing, résumé exports, and AI-readable text.
+GitHub: https://github.com/vikas-bhar/portfilio
+Repository reviewed: 2026-11-11
+Web demo: https://portfilio-three-alpha.vercel.app/ (public page checked 2026-11-11; not a full product test)
+Limits: Public source confirmed. The Vercel export maps this deployment to the exact repository, and the public portfolio page was retrieved. This demo alias does not change the configured canonical domain or establish that this branch is deployed.
+
+RASA-by-Gulab — Source code
+The public Next.js source for the existing Rasa by Gulab direct-ordering concept—not an official restaurant website.
+GitHub: https://github.com/vikas-bhar/RASA-by-Gulab
+Repository reviewed: 2026-11-11
+Web demo: https://rasa-by-gulab.vercel.app/ (public page checked 2026-11-11; not a full product test)
+Limits: GitHub now reports this exact repository as public. The package manifest and concept-preview page were reviewed. Sample business details remain explicitly unconfirmed; no order was placed. The existing flagship remains one project, not a duplicate card.
+
+chess — Source code
+Wizard Chess: a Three.js chess project with a gothic scene, PWA assets, and a Python online-room server described in the README.
+GitHub: https://github.com/vikas-bhar/chess
+Repository reviewed: 2026-11-11
+Web demo: https://chess-eta-puce.vercel.app/ (unverified — The Vercel dashboard export lists this URL but also says “No Production Deployment”. A page fetch failed; a working deployment and online rooms are not confirmed.)
+Limits: Public repository contents and README reviewed only. The exported deployment link is provided as unverified, not as proof of playable or production multiplayer chess.
+
+ads-blockker — Source code
+ShieldAd: a filter-list compiler, Manifest V3 browser extension, and Android DNS-only VPN project described by its README.
+GitHub: https://github.com/vikas-bhar/ads-blockker
+Repository reviewed: 2026-11-11
+Web demo: unavailable — No matching Vercel web demo was supplied; browser and Android tools are source-only here.
+Limits: Public repository root and README reviewed, not the installed extension or Android app. ShieldAd is a separate project; it is not evidence for FocusPulse’s native-daemon architecture.
+
+agent-bucket — Source code
+A source repository for scoped JSON context bundles and protected-path checks for AI coding workflows.
+GitHub: https://github.com/vikas-bhar/agent-bucket
+Repository reviewed: 2026-11-11
+Web demo: unavailable — No matching Vercel demo was supplied for this command-line tool.
+Limits: Public repository root and README reviewed. The tool was not executed and its guardrail behavior is not independently verified.
+
+browser-agent-connecter — README only
+A public repository currently containing a title-only README; no application implementation was found in the reviewed root.
+GitHub: https://github.com/vikas-bhar/browser-agent-connecter
+Repository reviewed: 2026-11-11
+Web demo: unavailable — No implementation or matching Vercel demo was supplied.
+Limits: Public root listing contains only README.md. No browser-agent integration is claimed.
+
+learn-skill — README only
+A separate README-only public repository, distinct from the implemented learn-skill- application.
+GitHub: https://github.com/vikas-bhar/learn-skill
+Repository reviewed: 2026-11-11
+Web demo: unavailable — No demo is matched to this exact repository; SkillPath AI belongs to learn-skill-.
+Limits: The reviewed root contains a one-character README only. Do not attach the trailing-hyphen repository’s demo here.
+
+omni-voice — Empty repository
+An empty public repository. It is not the separate, privately labeled omnivoice repository in the supplied export.
+GitHub: https://github.com/vikas-bhar/omni-voice
+Repository reviewed: 2026-11-11
+Web demo: unavailable — No source files or matching Vercel demo were available for this exact repository.
+Limits: GitHub public metadata confirms the repository; the contents API reports it is empty. No voice application or technology stack is claimed.
 
 EXPERIENCE & MILESTONES
 --------------------

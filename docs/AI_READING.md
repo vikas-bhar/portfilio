@@ -14,7 +14,9 @@ These are **runtime resources**, not checked-in snapshots in `public/`. `src/lib
 
 The resources call the existing `readPublished` function on each request. **Save draft → Preview** does not alter them; **Publish** updates them for all readers, without regenerating a file or resetting content. `Cache-Control: no-store` avoids serving a previous publication. If a configured shared store is unavailable, they return plain-text **503**, not a stale factory portfolio. As elsewhere, an installation that has never configured publishing can serve factory content.
 
-The full text follows visible section order and excludes hidden project/section details from its own output. As documented elsewhere, visibility is a presentation control, not a secrecy mechanism: existing public JSON and enabled résumé exports have their own established scope. Keep confidential information in private drafts rather than publishing it and hiding it.
+The full text follows visible section order and excludes hidden project/repository/section details from its own output. As documented elsewhere, visibility is a presentation control, not a secrecy mechanism: existing public JSON and enabled résumé exports have their own established scope. Keep confidential information in private drafts rather than publishing it and hiding it.
+
+The public-repository index is included only when the Projects section is visible, respects row visibility/order, and preserves source-code / README-only / empty labels plus verified / unverified / unavailable demo evidence. Older publications with no index do not inherit factory rows.
 
 The text keeps private/unverified-source labels and access-request contact information, but does not serialize private repository URL fields. Unavailable demo URLs are not promoted as usable links. Descriptions, architecture, impacts, verification dates/notes, and prototype caveats remain owner-published information; a checked public page is not described as an end-to-end test. Illustrations and supplied captures stay explicitly distinguished.
 

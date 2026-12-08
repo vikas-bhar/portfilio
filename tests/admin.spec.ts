@@ -266,3 +266,99 @@ test('supports protected whole-site editing, private preview, conflict recovery,
   expect((await context.request.get('/api/admin/content')).status()).toBe(401);
   expect(errors).toEqual([]);
 });
+
+test('imports reviewed public links into an older publication without resetting owner content or bypassing draft and publish', async ({
+  page,
+  context,
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  await signIn(page);
+  const session = (await (await context.request.get('/api/admin/session')).json()) as AdminSession;
+  const headers = { 'X-Requested-With': 'portfolio-admin', 'X-CSRF-Token': session.csrfToken! };
+  const current = (await (await context.request.get('/api/site')).json()) as ContentRecord;
+  const older = { ...structuredClone(defaultContent), publicRepositories: undefined };
+  older.profile.name = 'Existing Published Identity';
+  older.projects[3]!.source = {
+    availability: 'private',
+    url: 'https://github.com/vikas-bhar/RASA-by-Gulab',
+    reason: 'Historical private state.',
+  };
+  const response = await context.request.post('/api/admin/publish', {
+    headers,
+    data: { content: older, expectedRevision: current.revision },
+  });
+  expect(response.ok()).toBe(true);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Save draft', exact: true })).toBeEnabled();
+  await navigate(page, /^Projects/);
+  await page.getByRole('button', { name: 'Import reviewed GitHub & Vercel links' }).click();
+  await expect(
+    page.getByText(/Added 12 repositories and updated 1 recognized project link records/),
+  ).toBeVisible();
+  await page.locator('.admin-repository-details > summary').click();
+  await page.getByLabel('Choose public repository').selectOption('repo-omni-voice');
+  await page.getByLabel('Show repository on the site').uncheck();
+  await page.getByLabel('Choose public repository').selectOption('repo-allu');
+  await expect(page.getByLabel('Repository demo URL')).toHaveValue(
+    'https://allu-eight.vercel.app/',
+  );
+  const accessibility = await new AxeBuilder({ page })
+    .include('.admin-main')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+    .analyze();
+  expect(accessibility.violations).toEqual([]);
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+  await expect(
+    page.getByText('Draft saved securely. Your public site has not changed.'),
+  ).toBeVisible();
+  const stillPublished = (await (await context.request.get('/api/site')).json()) as ContentRecord;
+  expect(stillPublished.content.publicRepositories).toEqual([]);
+  expect(stillPublished.content.profile.name).toBe('Existing Published Identity');
+  expect(await (await context.request.get('/llms-full.txt?preview=draft')).text()).not.toContain(
+    'https://github.com/vikas-bhar/allu',
+  );
+  const previewPromise = context.waitForEvent('page');
+  await page.getByRole('button', { name: 'Preview', exact: true }).click();
+  const preview = await previewPromise;
+  await expect(preview.locator('#repository-list > li')).toHaveCount(11);
+  await expect(preview.getByRole('heading', { level: 1 })).toContainText(
+    'Existing Published Identity',
+  );
+  await expect(preview.getByRole('heading', { name: 'omni-voice', exact: true })).toHaveCount(0);
+  await preview.close();
+  await page.getByRole('button', { name: 'Publish', exact: true }).click();
+  await page
+    .getByRole('dialog', { name: 'Ready to publish?' })
+    .getByRole('button', { name: 'Publish changes', exact: true })
+    .click();
+  await expect(page.getByText(/^Published\. New visitors/)).toBeVisible();
+  const visitor = await browser.newContext({
+    reducedMotion: 'reduce',
+    baseURL: new URL(page.url()).origin,
+  });
+  try {
+    const publicPage = await visitor.newPage();
+    await publicPage.goto('/');
+    await expect(publicPage.locator('#repository-list > li')).toHaveCount(11);
+    await expect(publicPage.locator('#project-grid article')).toHaveCount(11);
+    await expect(publicPage.getByRole('heading', { level: 1 })).toContainText(
+      'Existing Published Identity',
+    );
+    await expect(
+      publicPage.getByRole('link', { name: 'GitHub repository: allu', exact: true }),
+    ).toHaveAttribute('href', 'https://github.com/vikas-bhar/allu');
+    await expect(
+      publicPage
+        .getByRole('article', { name: /Rasa by Gulab/ })
+        .getByRole('link', { name: /^GitHub:/ }),
+    ).toHaveAttribute('href', 'https://github.com/vikas-bhar/RASA-by-Gulab');
+    for (const path of ['/llms-full.txt', '/api/resume/text', '/api/resume/html']) {
+      const body = await (await visitor.request.get(path)).text();
+      expect(body).toContain('https://github.com/vikas-bhar/allu');
+      expect(body).not.toContain('https://github.com/vikas-bhar/omni-voice');
+    }
+  } finally {
+    await visitor.close();
+  }
+});

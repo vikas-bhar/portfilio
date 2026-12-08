@@ -36,7 +36,7 @@ The cut-paper hero name and main section headings use a smaller responsive scale
 
 ## Preserved behavior
 
-All eleven factory projects and four flagships, their order/visibility, evidence labels, illustrations and genuine-capture support are unchanged. No images or project descriptions were taken from the reference. No developer portrait was restored.
+The theme itself preserves the eleven case studies and four flagships, their order/visibility, evidence handling, illustrations and genuine-capture support. The later public-repository index uses the same paper language; its independently reviewed link refresh is documented in [Project verification](PROJECT_VERIFICATION.md). No images or project descriptions were taken from the reference. No developer portrait was restored.
 
 The original scene, wires, floats, pointer tilt, reduced-motion preference, WebGL fallback, and owner animation switch remain. Theme choice still persists, both themes remain available, and existing published appearance settings remain authoritative. The factory accent defaults are now mustard/rust; stored CMS content is not reset or rewritten.
 

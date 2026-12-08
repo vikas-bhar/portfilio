@@ -136,6 +136,27 @@ describe('runtime résumé and contact content', () => {
     expect(html).toContain('mailto:owner@example.com');
     expect(html).toContain('href="/api/resume/text"');
   });
+  it('includes only visible public repositories and labels unverified or absent demos in both résumé formats', () => {
+    const content = copy();
+    content.publicRepositories[0]!.visible = false;
+    const text = createResumeText(content);
+    const html = createResumeHtml(content);
+    expect(text).toContain('PUBLIC REPOSITORIES & DEMOS');
+    expect(text).not.toContain('https://github.com/vikas-bhar/allu');
+    expect(html).not.toContain('href="https://github.com/vikas-bhar/allu"');
+    expect(text).toContain('README only');
+    expect(html).toContain('Empty repository');
+    expect(html).toContain('Demo (unverified)');
+    expect(text).toContain('No Production Deployment');
+    expect(html).toContain('href="https://learn-skill-rho.vercel.app/"');
+    content.publicRepositories[1]!.name = '<script>not executable</script>';
+    const escaped = createResumeHtml(content);
+    expect(escaped).not.toContain('<script>not executable</script>');
+    expect(escaped).toContain('&lt;script&gt;not executable&lt;/script&gt;');
+    content.publicRepositories = [];
+    expect(createResumeHtml(content)).not.toContain('id="repositories"');
+    expect(createResumeText(content)).not.toContain('PUBLIC REPOSITORIES & DEMOS');
+  });
   it('escapes owner-supplied HTML rather than rendering scripts', () => {
     const content = copy();
     content.profile.name = '<script>alert("x")</script>';

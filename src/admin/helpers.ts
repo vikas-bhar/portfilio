@@ -34,6 +34,10 @@ export function normalizeContent(content: SiteContent) {
   return siteContentSchema.safeParse({
     ...content,
     projects: content.projects.map((project) => ({ ...project, tags: clean(project.tags) })),
+    publicRepositories: content.publicRepositories.map((repository) => ({
+      ...repository,
+      tags: clean(repository.tags),
+    })),
     skillGroups: content.skillGroups.map((group) => ({ ...group, skills: clean(group.skills) })),
     milestones: content.milestones.map((milestone) => ({
       ...milestone,

@@ -44,6 +44,7 @@ import { FieldIssuesContext, fieldId, type FieldIssue } from './field-issues';
 import { ConfirmDialog, Panel } from './Fields';
 import { downloadBackup, formatTime, normalizeContent, notifySite } from './helpers';
 import ProjectEditor from './ProjectEditor';
+import PublicRepositoriesEditor from './PublicRepositoriesEditor';
 import {
   AppearanceEditor,
   CapabilitiesEditor,
@@ -130,6 +131,7 @@ export default function Editor({ session, onLoggedOut }: EditorProps) {
   const [model, setModel] = useState<WorkingCopy | null>(null);
   const [section, setSection] = useState<EditorSection>('overview');
   const [projectFocus, setProjectFocus] = useState<string | undefined>();
+  const [repositoryFocus, setRepositoryFocus] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -417,7 +419,10 @@ export default function Editor({ session, onLoggedOut }: EditorProps) {
   const goToIssue = (issue: FieldIssue) => {
     const path = issue.path;
     let target: EditorSection = 'sections';
-    if (path.startsWith('projects')) {
+    if (path.startsWith('publicRepositories')) {
+      target = 'projects';
+      setRepositoryFocus(model?.content.publicRepositories[Number(path.split('.')[1])]?.id);
+    } else if (path.startsWith('projects')) {
       target = 'projects';
       setProjectFocus(model?.content.projects[Number(path.split('.')[1])]?.id);
     } else if (path.startsWith('skillGroups')) target = 'capabilities';
@@ -868,12 +873,20 @@ export default function Editor({ session, onLoggedOut }: EditorProps) {
                   <ProfileEditor content={model.content} onChange={update} />
                 )}
                 {section === 'projects' && (
-                  <ProjectEditor
-                    key={projectFocus ?? 'projects'}
-                    initialSelectedId={projectFocus}
-                    projects={model.content.projects}
-                    onChange={(projects) => update({ ...model.content, projects })}
-                  />
+                  <>
+                    <PublicRepositoriesEditor
+                      key={repositoryFocus ?? 'repositories'}
+                      content={model.content}
+                      onChange={update}
+                      initialSelectedId={repositoryFocus}
+                    />
+                    <ProjectEditor
+                      key={projectFocus ?? 'projects'}
+                      initialSelectedId={projectFocus}
+                      projects={model.content.projects}
+                      onChange={(projects) => update({ ...model.content, projects })}
+                    />
+                  </>
                 )}
                 {section === 'sections' && (
                   <SectionsEditor content={model.content} onChange={update} />

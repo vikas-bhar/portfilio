@@ -101,14 +101,23 @@ describe('searchable project archive', () => {
         expect(within(card).getByRole('button', { name: /Live Demo/ })).toBeDisabled();
         expect(within(card).queryByRole('link', { name: /Live Demo/ })).not.toBeInTheDocument();
       }
-      expect(within(card).getByRole('button', { name: /GitHub/ })).toBeDisabled();
-      expect(within(card).queryByRole('link', { name: /^GitHub/ })).not.toBeInTheDocument();
-      const request = within(card).getByRole('link', {
-        name: `Request source access for ${project.title}`,
-      });
-      expect(new URL(request.getAttribute('href')!).searchParams.get('subject')).toContain(
-        project.title,
-      );
+      if (project.source.availability === 'public') {
+        expect(
+          within(card).getByRole('link', { name: `GitHub: ${project.title}` }),
+        ).toHaveAttribute('href', project.source.url);
+        expect(
+          within(card).queryByRole('link', { name: /Request source access/ }),
+        ).not.toBeInTheDocument();
+      } else {
+        expect(within(card).getByRole('button', { name: /GitHub/ })).toBeDisabled();
+        expect(within(card).queryByRole('link', { name: /^GitHub/ })).not.toBeInTheDocument();
+        const request = within(card).getByRole('link', {
+          name: `Request source access for ${project.title}`,
+        });
+        expect(new URL(request.getAttribute('href')!).searchParams.get('subject')).toContain(
+          project.title,
+        );
+      }
     });
   });
 

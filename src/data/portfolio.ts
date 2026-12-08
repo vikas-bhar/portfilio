@@ -1,4 +1,5 @@
 import { siteContentSchema } from '../lib/site-schema';
+import { reviewedPublicRepositories, reviewedRahatDemo } from './public-repositories';
 import type { Project } from '../lib/site-schema';
 export type {
   Project,
@@ -67,11 +68,12 @@ export const projects: Project[] = [
     },
     source: {
       availability: 'private',
-      url: 'https://github.com/vikas-bhar/leadscout..',
-      reason: 'The linked source repository is private. Request a walkthrough or source access.',
+      url: 'https://github.com/vikas-bhar/kaasin-sathi',
+      reason:
+        'The supplied GitHub export labels kaasin-sathi private. Request a walkthrough or source access.',
     },
     evidenceNote:
-      'Public onboarding retrieved; Expo web build confirmed in Vercel. Offline and ML behavior have not been independently tested.',
+      'Public onboarding retrieved; the supplied Vercel export now maps this deployment to kaasin-sathi. The Expo web stack was confirmed in the earlier review. Offline and ML behavior have not been independently tested.',
   },
   {
     id: 'aeo-pulse',
@@ -169,12 +171,11 @@ export const projects: Project[] = [
       verifiedOn: '2026-11-11',
     },
     source: {
-      availability: 'private',
+      availability: 'public',
       url: 'https://github.com/vikas-bhar/RASA-by-Gulab',
-      reason: 'The linked source repository is private. Request a walkthrough or source access.',
     },
     evidenceNote:
-      'Public concept page, menu, and ordering controls retrieved. No order was submitted and no commercial outcome is claimed.',
+      'Public concept page, menu, and ordering controls retrieved; the exact GitHub repository is now confirmed public. No order was submitted and no commercial outcome is claimed.',
   },
   {
     id: 'venus-ai',
@@ -228,9 +229,10 @@ export const projects: Project[] = [
     impact: '',
     stages: [],
     source: {
-      availability: 'unverified',
+      availability: 'private',
+      url: 'https://github.com/vikas-bhar/sheet-craft-',
       reason:
-        'No matching public repository has been confirmed for this project. Request a walkthrough or source link.',
+        'The supplied GitHub export labels sheet-craft- private. Request a walkthrough or source access.',
     },
   },
   {
@@ -350,17 +352,13 @@ export const projects: Project[] = [
     title: 'Rahat Hospital & Research Centre',
     category: 'web',
     kind: 'Healthcare & patient information',
-    context: 'Earlier project · deployment unavailable',
+    context: 'Earlier project · replacement public page checked',
     description:
       'A healthcare information portal concept for clinical departments, medical services, consultation details, and emergency-care access.',
     tags: ['React', 'TypeScript', 'Healthcare'],
-    demo: {
-      availability: 'unavailable',
-      url: 'https://rahat-hospital-reserch-centre.vercel.app',
-      reason: 'The previously supplied deployment currently returns DEPLOYMENT_NOT_FOUND.',
-    },
+    demo: reviewedRahatDemo,
     evidenceNote:
-      'Project retained, but its deployment returned a Vercel 404 / DEPLOYMENT_NOT_FOUND page on 2026-11-11. No medical-service availability is implied.',
+      'The replacement Vercel URL from the supplied dashboard now loads a public departments, doctor-directory, and appointment-entry page. The old URL’s 404 does not apply to this replacement. No appointment was submitted; medical-service availability, affiliation, and backend behavior are not verified.',
     featured: false,
     visible: true,
     problem: '',
@@ -368,9 +366,10 @@ export const projects: Project[] = [
     impact: '',
     stages: [],
     source: {
-      availability: 'unverified',
+      availability: 'private',
+      url: 'https://github.com/vikas-bhar/Rahat-hospital-Reserch-centre',
       reason:
-        'No matching public repository has been confirmed for this project. Request a walkthrough or source link.',
+        'The supplied GitHub export labels this exact repository private. Request a walkthrough or source access.',
     },
   },
 ];
@@ -467,6 +466,7 @@ export const defaultContent = siteContentSchema.parse({
   schemaVersion: 1,
   profile,
   projects,
+  publicRepositories: reviewedPublicRepositories,
   skillGroups,
   milestones,
   sections: [

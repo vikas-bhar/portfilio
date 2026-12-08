@@ -11,5 +11,5 @@ await Promise.all([
   writeFile(`${destination}Vikas_Bhardwaj_Resume.txt`, createResumeText(), 'utf8'),
 ]);
 console.log(
-  `Generated factory résumé exports with ${defaultContent.projects.length} projects. Published changes are served by /api/resume/.`,
+  `Generated factory résumé exports with ${defaultContent.projects.length} projects and ${defaultContent.publicRepositories.length} public repositories. Published changes are served by /api/resume/.`,
 );

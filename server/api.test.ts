@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createApiHandler } from './api';
 import { FileStore, StorageError, type Store } from './store';
 import { defaultContent } from '../src/data/portfolio';
+import { createRepositoryReviewImport } from '../src/lib/repository-review';
 import type { ContentRecord, DraftRecord, AdminSession } from '../src/lib/site-schema';
 import type { AuthRecord } from './auth';
 
@@ -516,5 +517,112 @@ describe('shared draft / preview / publish workflow', () => {
         })
       ).status,
     ).toBe(503);
+  });
+});
+
+describe('public repository publication compatibility', () => {
+  it('normalizes pre-index saved drafts for the editor, preview API and both authenticated résumé formats without rewriting storage', async () => {
+    await setup();
+    const older = { ...structuredClone(defaultContent), publicRepositories: undefined };
+    older.profile.name = 'Private Older Draft';
+    const draft = {
+      revision: 'older-draft',
+      baseRevision: 'initial',
+      updatedAt: null,
+      content: older,
+    };
+    await store.write('draft', draft, null);
+    const editor = (await (
+      await request('/api/admin/content', { authenticated: true })
+    ).json()) as { draft: DraftRecord };
+    expect(editor.draft.content.publicRepositories).toEqual([]);
+    expect(editor.draft.content.profile.name).toBe('Private Older Draft');
+    const preview = (await (
+      await request('/api/admin/draft', { authenticated: true })
+    ).json()) as DraftRecord;
+    expect(preview.content.publicRepositories).toEqual([]);
+    expect(preview.revision).toBe('older-draft');
+    for (const path of ['/api/resume/text?preview=draft', '/api/resume/html?preview=draft']) {
+      const response = await request(path, { authenticated: true });
+      expect(response.status).toBe(200);
+      const body = await response.text();
+      expect(body.toLowerCase()).toContain('private older draft');
+      expect(body).not.toContain('https://github.com/vikas-bhar/allu');
+    }
+    expect(
+      (await store.read<DraftRecord>('draft'))!.value.content.publicRepositories,
+    ).toBeUndefined();
+    expect(await (await request('/api/llms/full')).text()).not.toContain('Private Older Draft');
+  });
+
+  it('keeps an older publication authoritative, isolates imported draft links, and exposes them only after publish', async () => {
+    const older = { ...structuredClone(defaultContent), publicRepositories: undefined };
+    older.profile.name = 'Existing Published Owner';
+    await store.write(
+      'published',
+      { revision: 'older-publication', updatedAt: null, content: older },
+      null,
+    );
+    const record = (await (await request('/api/site')).json()) as ContentRecord;
+    expect(record.content.publicRepositories).toEqual([]);
+    expect(record.content.profile.name).toBe('Existing Published Owner');
+    for (const path of ['/api/llms/full', '/api/resume/text', '/api/resume/html']) {
+      expect(await (await request(path)).text()).not.toContain(
+        'https://github.com/vikas-bhar/allu',
+      );
+    }
+    await setup();
+    const imported = createRepositoryReviewImport(record.content).content;
+    imported.publicRepositories[0]!.name = 'Draft repository marker';
+    imported.publicRepositories[2]!.visible = false;
+    const saved = await request('/api/admin/draft', {
+      method: 'PUT',
+      authenticated: true,
+      body: { content: imported, baseRevision: record.revision, expectedRevision: 'initial' },
+    });
+    expect(saved.status).toBe(200);
+    expect(
+      ((await (await request('/api/site')).json()) as ContentRecord).content.publicRepositories,
+    ).toEqual([]);
+    const publicText = await (
+      await request('/api/llms/full?preview=draft', { authenticated: true })
+    ).text();
+    expect(publicText).not.toContain('Draft repository marker');
+    const draftResume = await (
+      await request('/api/resume/text?preview=draft', { authenticated: true })
+    ).text();
+    expect(draftResume).toContain('Draft repository marker');
+    const published = await request('/api/admin/publish', {
+      method: 'POST',
+      authenticated: true,
+      body: { content: imported, expectedRevision: record.revision },
+    });
+    expect(published.status).toBe(200);
+    for (const path of ['/api/llms/full', '/api/resume/text', '/api/resume/html']) {
+      const body = await (await request(path)).text();
+      expect(body).toContain('Draft repository marker');
+      expect(body).toContain('https://github.com/vikas-bhar/allu');
+      expect(body).not.toContain('https://github.com/vikas-bhar/leadscout');
+      expect(body.toLowerCase()).toContain('existing published owner');
+    }
+  });
+
+  it('rejects malformed repository links and duplicate identities at the authenticated API boundary', async () => {
+    await setup();
+    for (const invalid of [
+      'https://github.com/vikas-bhar',
+      'javascript:alert(1)',
+      defaultContent.publicRepositories[1]!.url,
+    ]) {
+      const content = structuredClone(defaultContent);
+      content.publicRepositories[0]!.url = invalid;
+      const response = await request('/api/admin/publish', {
+        method: 'POST',
+        authenticated: true,
+        body: { content, expectedRevision: 'initial' },
+      });
+      expect(response.status).toBe(400);
+      expect(await store.read('published')).toBeNull();
+    }
   });
 });

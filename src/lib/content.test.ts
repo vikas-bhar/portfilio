@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { milestones, profile, projects, skillGroups } from '../data/portfolio';
+import { defaultContent, milestones, profile, projects, skillGroups } from '../data/portfolio';
 import { createMailtoLink } from './contact';
 import { createSourceRequestLink } from './projects';
 import { createResumeText } from './resume';
@@ -88,11 +88,20 @@ describe('canonical product-engineering content', () => {
       if (project.source.availability !== 'unverified' && project.source.url)
         expect(new URL(project.source.url).hostname).toBe('github.com');
     });
-    expect(new Set(demos).size).toBe(8);
+    expect(new Set(demos).size).toBe(9);
     expect(projects.find((project) => project.id === 'focuspulse')?.demo.availability).toBe(
       'unavailable',
     );
-    expect(projects.filter((project) => project.source.availability === 'private')).toHaveLength(3);
+    expect(projects.filter((project) => project.source.availability === 'private')).toHaveLength(4);
+    expect(projects.find((project) => project.id === 'rasa-direct-ordering')?.source).toEqual({
+      availability: 'public',
+      url: 'https://github.com/vikas-bhar/RASA-by-Gulab',
+    });
+    expect(projects.find((project) => project.id === 'rahat-hospital')?.demo).toEqual({
+      availability: 'verified',
+      url: 'https://rahat-hospital-reserch-centre-w9oe.vercel.app/',
+      verifiedOn: '2026-11-11',
+    });
   });
 
   it('uses verified deployed stacks rather than incorrectly labeling every product Next.js', () => {
@@ -130,6 +139,12 @@ describe('canonical product-engineering content', () => {
       if (project.demo.availability === 'verified') expect(file).toContain(project.demo.url);
     });
     milestones.forEach((milestone) => expect(file).toContain(milestone.title));
+    defaultContent.publicRepositories.forEach((repository) => {
+      expect(file).toContain(repository.url);
+      expect(file).toContain(repository.description);
+      if (repository.demo.availability !== 'unavailable')
+        expect(file).toContain(repository.demo.url);
+    });
     expect(file).not.toContain('undefined');
     expect(file).toContain('Venus AI');
   });
@@ -146,6 +161,9 @@ describe('canonical product-engineering content', () => {
       if (project.source.availability === 'private')
         expect(html).not.toContain(`href="${project.source.url}"`);
     });
+    defaultContent.publicRepositories.forEach((repository) =>
+      expect(html).toContain(`href="${repository.url}"`),
+    );
     milestones.forEach((milestone) => expect(html).toContain(escape(milestone.title)));
     expect(html).toContain('@media print');
     expect(html).toContain('window.print()');
