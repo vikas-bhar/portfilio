@@ -84,4 +84,3 @@ test('serves robots.txt allowing AI crawlers to read public portfolio resources'
   expect(body).toContain('Allow: /llms.txt');
   expect(body).toContain('Disallow: /admin');
 });
-

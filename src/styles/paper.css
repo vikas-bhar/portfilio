@@ -102,8 +102,7 @@
   inset: -6% 4% -6% -2%;
   background:
     repeating-linear-gradient(0deg, transparent 0 13px, #68573c30 13px 14px),
-    repeating-linear-gradient(90deg, transparent 0 13px, #68573c30 13px 14px),
-    #dcc6a2;
+    repeating-linear-gradient(90deg, transparent 0 13px, #68573c30 13px 14px), #dcc6a2;
   transform: rotate(6deg);
   box-shadow: 1px 2px 3px #73583040;
 }

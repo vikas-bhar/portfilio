@@ -106,7 +106,9 @@ export function createApiHandler(store: Store, options: Options) {
       if ((method === 'GET' || method === 'HEAD') && path === '/api/health') {
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
-        return res.end(method === 'HEAD' ? undefined : JSON.stringify({ ok: true, status: 'healthy' }));
+        return res.end(
+          method === 'HEAD' ? undefined : JSON.stringify({ ok: true, status: 'healthy' }),
+        );
       }
       const llmsFormat = llmsFormatForPath(path);
       if (llmsFormat) return serveLlms(req, res, store, llmsFormat);
