@@ -13,7 +13,7 @@ A responsive **Full-Stack & Applied AI Product Engineer** portfolio built with R
 
 ## Run locally
 
-Use Node.js **22.13+** (Node 22 LTS recommended) and npm:
+Use Node.js **22.13+** (Node 22 LTS recommended) and npm. The GitHub Actions workflow selects Node **22** explicitly, matching the local `.nvmrc`, so CI setup does not depend on locating a version file in the runner checkout:
 
 ```bash
 npm ci
