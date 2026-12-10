@@ -136,7 +136,11 @@ export default function Navbar({ onOpenResume, theme, onToggleTheme }: NavbarPro
         </div>
       </div>
       {menuOpen && (
-        <nav className="mobile-nav paper-card" id="site-navigation-menu" aria-label="Menu navigation">
+        <nav
+          className="mobile-nav paper-card"
+          id="site-navigation-menu"
+          aria-label="Menu navigation"
+        >
           {navigation.map(({ id, label }, index) => (
             <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
               <span className="mono">0{index + 1}</span>
